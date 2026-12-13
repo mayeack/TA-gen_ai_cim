@@ -82,7 +82,10 @@ commands of the same script, <code>--duo</code> and <code>--duo-teardown</code>,
 <code>--lab5</code> below. They are separate runs, with their own keys.</p>
 <h2 id="before-the-takeover-t-4-at-the-latest">Before the takeover (T-4 at the latest)</h2>
 <ol>
-<li><strong>Cisco Security Cloud app</strong> 3.7.3+ (3.x) or 4.1.3+ (4.x) on the stack.</li>
+<li><strong>Cisco Security Cloud app</strong> 3.7.3+ (3.x) or 4.1.3+ (4.x) on the stack, for
+   the webhook below. The webhook is optional (see the end of step 2), so a
+   stack without the app, or with an older one, is a <code>SKIP</code> with a warning in
+   <code>--lab5</code>'s step L3, not a failure.</li>
 <li><strong>CII input</strong> in that app: <em>Cisco Identity Intelligence → Configure
    Application</em>, connection method <strong>Webhook</strong>, index
    <code>cisco_identity_intelligence</code> (step L1 below creates it; run <code>--lab5</code> first
@@ -130,7 +133,7 @@ characters are printed.</p>
 </tr>
 <tr>
 <td>L3</td>
-<td>Cisco Security Cloud app version floor</td>
+<td>Cisco Security Cloud app version floor; a missing or older app is a <code>SKIP</code> with a warning, because the webhook is optional</td>
 </tr>
 <tr>
 <td>L4</td>

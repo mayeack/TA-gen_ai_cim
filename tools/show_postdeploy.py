@@ -786,9 +786,9 @@ def run_lab5(args):
         lab5.write_out(args.out, out)
         print('\nLab 5 HEC details ({}) written to {} (mode 0600).'.format(
             lab5.last4(out.get('cii_hec_token')), args.out))
-    print('\nNext: in the Cisco Security Cloud app, create the Identity Intelligence input (Webhook) into '
-          'index {} and assign it to MFA Flood, Impossible Travel and Duo Sign In Threat Detected - '
-          'BEFORE the takeover.'.format(lab5.CII_INDEX))
+    print('\nNext, optional ({}): in the Cisco Security Cloud app, create the Identity Intelligence input '
+          '(Webhook) into index {} and assign it to MFA Flood, Impossible Travel and Duo Sign In Threat '
+          'Detected - BEFORE the takeover.'.format(lab5.WEBHOOK_OPTIONAL, lab5.CII_INDEX))
     return 1 if failures else 0
 
 
