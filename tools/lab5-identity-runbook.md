@@ -16,7 +16,10 @@ commands of the same script, `--duo` and `--duo-teardown`, described after
 
 ## Before the takeover (T-4 at the latest)
 
-1. **Cisco Security Cloud app** 3.7.3+ (3.x) or 4.1.3+ (4.x) on the stack.
+1. **Cisco Security Cloud app** 3.7.3+ (3.x) or 4.1.3+ (4.x) on the stack, for
+   the webhook below. The webhook is optional (see the end of step 2), so a
+   stack without the app, or with an older one, is a `SKIP` with a warning in
+   `--lab5`'s step L3, not a failure.
 2. **CII input** in that app: *Cisco Identity Intelligence → Configure
    Application*, connection method **Webhook**, index
    `cisco_identity_intelligence` (step L1 below creates it; run `--lab5` first
@@ -54,7 +57,7 @@ characters are printed.
 |---|---|
 | L1 | index `cisco_identity_intelligence` (ACS) |
 | L2 | HEC token `cisco-identity-intelligence` for a labelled backfill (planned, see T-1); written to `--out`, never printed |
-| L3 | Cisco Security Cloud app version floor |
+| L3 | Cisco Security Cloud app version floor; a missing or older app is a `SKIP` with a warning, because the webhook is optional |
 | L4 | enables the Lab 5 rule, the persona identity input and `seed_identity_response_plan` in the TA's `local/` on the stack |
 | L5 | the CII index in `admin`/`ess_admin`/`ess_analyst` default indexes and searchable by `splunker` |
 | L6 | installs/upgrades both SOAR apps: MedAdvice Identity Provider 1.1.0 (refuses Lab 5 identities) and PseudoCo Identity |

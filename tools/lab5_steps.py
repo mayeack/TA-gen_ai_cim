@@ -9,7 +9,9 @@ per room stack. Dev-only (tools/ never ships in the TA package).
   L2  HEC token cisco-identity-intelligence (ACS)    for the setup tool's labelled
                                                      backfill; only its last 4
                                                      characters are ever printed
-  L3  Cisco Security Cloud app version floor        3.7.3 (3.x) / 4.1.3 (4.x)
+  L3  Cisco Security Cloud app version floor        3.7.3 (3.x) / 4.1.3 (4.x); a
+                                                     SKIP with a warning when missing
+                                                     or older: the webhook is optional
   L4  enable the Lab 5 rule, the persona identity    in TA-gen_ai_cim's local/
       input and seed_identity_response_plan          on the stack, through REST
   L5  CII index in the triage roles' default         and searchable by splunker
@@ -183,7 +185,16 @@ def step_cii_hec(acs, rep, skip_acs, out, sleep=time.sleep, wait_seconds=300):
     out['cii_index'] = CII_INDEX
 
 
+WEBHOOK_OPTIONAL = ('the CII webhook is optional: the rule also reads the failed checks PseudoCo Assistant '
+                    'records on every signed-in turn (genai_cii_gate_failed_check_rows)')
+
+
 def step_security_cloud_floor(splunkd, rep):
+    """L3. The Cisco Security Cloud app at its floor is what the CII webhook
+    input needs. Since 2026-11-16 the rule also reads the gate's own failed
+    checks, so the webhook is optional: a missing app, or one below the
+    floor, is a SKIP that warns and says so, never a FAIL (Reporter has no
+    WARN, and bin/ ships in the package)."""
     label = 'L3. Cisco Security Cloud app version floor'
     for name in SECURITY_CLOUD_APPS:
         code, data = splunkd.get_json('/services/apps/local/{}'.format(name))
@@ -198,11 +209,13 @@ def step_security_cloud_floor(splunkd, rep):
         if got and floor and got >= floor:
             rep.ok(label, '{} {} (floor {})'.format(name, version, '.'.join(map(str, floor))))
         else:
-            rep.fail(label, '{} {} is below the floor 3.7.3 (3.x) / 4.1.3 (4.x) for the Identity '
-                            'Intelligence input'.format(name, version))
+            rep.skip(label, 'WARNING: {} {} is below the floor 3.7.3 (3.x) / 4.1.3 (4.x) for the Identity '
+                            'Intelligence input, so this stack cannot take the CII webhook; {}. Upgrade it '
+                            'only to add the webhook'.format(name, version, WEBHOOK_OPTIONAL))
         return
-    rep.fail(label, 'Cisco Security Cloud app not installed - install 3.7.3+ (3.x) or 4.1.3+ (4.x), then '
-                    'create its Identity Intelligence input (Webhook) into index {}'.format(CII_INDEX))
+    rep.skip(label, 'WARNING: Cisco Security Cloud app not installed, so this stack cannot take the CII webhook; '
+                    '{}. To add the webhook, install 3.7.3+ (3.x) or 4.1.3+ (4.x), then create its Identity '
+                    'Intelligence input (Webhook) into index {}'.format(WEBHOOK_OPTIONAL, CII_INDEX))
 
 
 def _post(splunkd, rep, label, path, body):

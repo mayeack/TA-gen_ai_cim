@@ -2,7 +2,9 @@
 # encoding=utf-8
 """
 Offline tests for how tools/show_postdeploy.py reads a stack's HEC token from
-the Admin Config Service (ACS), and for the management port in --stack.
+the Admin Config Service (ACS), for the management port in --stack, and for
+--lab5's step L3 (the Cisco Security Cloud app floor), which warns but never
+fails because the CII webhook is optional.
 
 The fake ACS below answers the way Splunk documents ("Manage HTTP Event
 Collector (HEC) tokens in Splunk Cloud Platform", ACS manual): the token value
@@ -14,6 +16,7 @@ import json
 import os
 import sys
 import unittest
+from unittest import mock
 
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP_ROOT = os.path.dirname(TOOLS)
@@ -161,6 +164,61 @@ class StackAddressTests(unittest.TestCase):
 
     def test_main_refuses_it_before_any_request(self):
         self.assertEqual(tool.main(['--stack', 'https://host:port', '--skip-acs']), 2)
+
+
+
+class FakeAppsSplunkd(object):
+    """Answers GET /services/apps/local/<name> only, like splunkd: 404 for an
+    app that is not installed, else the app's entry with its version."""
+
+    def __init__(self, apps):
+        self.apps, self.paths = dict(apps), []
+
+    def get_json(self, path):
+        self.paths.append(path)
+        name = path.rsplit('/', 1)[-1]
+        if name not in self.apps:
+            return 404, None
+        return 200, {'entry': [{'content': {'version': self.apps[name]}}]}
+
+
+class SecurityCloudFloorTests(unittest.TestCase):
+    """L3: the Security Cloud app at its floor is only what the CII webhook
+    needs, and the webhook is optional since 2026-11-16 (the rule also reads
+    the gate's own failed checks), so L3 never fails a --lab5 run."""
+
+    def run_l3(self, apps):
+        rep = seed.Reporter()
+        lab5.step_security_cloud_floor(FakeAppsSplunkd(apps), rep)
+        return rep
+
+    def test_an_app_at_or_above_its_floor_is_ok(self):
+        for version in ('3.7.3', '3.9.0', '4.1.3', '4.2.0'):
+            rep = self.run_l3({'CiscoSecurityCloud': version})
+            self.assertEqual([r[0] for r in rep.rows], ['OK'], version)
+            self.assertIn(version, rep.rows[0][2])
+
+    def test_a_missing_app_warns_and_is_not_a_failure(self):
+        rep = self.run_l3({})
+        self.assertEqual([r[0] for r in rep.rows], ['SKIP'])
+        self.assertEqual(rep.failures(), 0)
+        detail = rep.rows[0][2]
+        for needle in ('WARNING', 'not installed', 'webhook is optional', 'genai_cii_gate_failed_check_rows',
+                       '3.7.3+ (3.x) or 4.1.3+ (4.x)', lab5.CII_INDEX):
+            self.assertIn(needle, detail)
+
+    def test_an_app_below_its_floor_warns_and_is_not_a_failure(self):
+        for version in ('3.7.2', '4.0.9', '4.1.2'):
+            rep = self.run_l3({'CiscoSecurityCloud': version})
+            self.assertEqual([r[0] for r in rep.rows], ['SKIP'], version)
+            self.assertEqual(rep.failures(), 0, version)
+            for needle in ('WARNING', version, 'below the floor', 'webhook is optional'):
+                self.assertIn(needle, rep.rows[0][2])
+
+    def test_the_summary_counts_no_failure_for_l3(self):
+        rep = self.run_l3({})
+        with mock.patch('builtins.print'):
+            self.assertEqual(tool.summary(rep), 0)
 
 
 if __name__ == '__main__':
