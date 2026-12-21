@@ -81,8 +81,9 @@ ML detections, and a ServiceNow AI Case Management integration.
   tests (also the menu, the home cards and the Duo Identity Feed view), live
   SPL fixtures and the scratch-index end-to-end script, and (v1.9.0) the Duo
   conf, SPL and account tests, the packaging tests, the Identity Activity
-  view's tests (`test_identity_activity.py`) and the stack tool's tests
-  (`test_duo_stack.py` against `fake_splunk_rest.py`).
+  view's tests (`test_identity_activity.py`), the stack tool's tests
+  (`test_duo_stack.py` against `fake_splunk_rest.py`) and the regex check on
+  every view's SPL (`test_view_spl.py`: a literal `*` in `replace()` is `"\*"`).
 - **The Duo stack tool** (`tools/duo_steps.py`, LR-09, 2026-11-17; steps D0-D8
   and DT1-DT7, one run per stack that polls Duo). Rules to keep:
   - The Duo secret key comes only from a named environment variable or a
@@ -495,8 +496,8 @@ ML detections, and a ServiceNow AI Case Management integration.
   neither, and until v1.9.0 those names left every TA conf readable by all
   (`[]`, read `*`, export system).
 - Dashboards are Dashboard Studio v2, dark. The home (`TA-gen_ai_cim_home`,
-  the default view: one numbered card and one live KPI per menu dashboard,
-  then the scoreboard), *Duo Identity Feed* (`ta_gen_ai_cim_duo_identity`) and
+  the default view: the intro, the scoreboard, then one numbered card and one
+  live KPI per menu dashboard), *Duo Identity Feed* (`ta_gen_ai_cim_duo_identity`) and
   *Identity Activity* (`ta_gen_ai_cim_identity_activity`, v1.9.0: per
   identity, Cisco Duo next to the AI application, keyed by
   `genai_identity_join_key`) are absolute layout on canvas `#171D21` with
