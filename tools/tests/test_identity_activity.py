@@ -1145,7 +1145,11 @@ class MenuHomeAndDocsTests(unittest.TestCase):
             self.assertIn(needle, validation)
         self.assertNotIn('Offline tests only', validation)
         self.assertNotRegex(validation, r'[\w.+-]+@[\w-]+\.[\w.-]+|\b\d{1,3}(?:\.\d{1,3}){3}\b|duosecurity')
-        self.assertRegex(readme, r'(?m)^Version: 1\.9\.0\s*$')
+        # The app's own version, never a fixed number: the README's header and its
+        # `splunk display app` sample both name it, and the changelog has its entry.
+        version = read_conf('app.conf')['launcher']['version']
+        self.assertEqual(re.findall(r'(?m)^ *Version: (\S+) *$', readme), [version, version])
+        self.assertRegex(readme, r'(?m)^### v%s \(\d{4}-\d\d-\d\d\)$' % re.escape(version))
 
     def test_readme_changelog_has_the_claimed_not_verified_entry(self):
         readme = self.text('README.md')

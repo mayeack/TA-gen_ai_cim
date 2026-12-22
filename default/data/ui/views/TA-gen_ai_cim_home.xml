@@ -1,10 +1,10 @@
 <dashboard version="2" theme="dark">
     <label>AI Governance</label>
-    <description>Home: one card per AI Governance dashboard with a live count, and the scoreboard</description>
+    <description>Home: the scoreboard, then one card per AI Governance dashboard with a live count</description>
     <definition><![CDATA[
 {
     "title": "AI Governance",
-    "description": "Home: one card per AI Governance dashboard with a live count, and the scoreboard",
+    "description": "Home: the scoreboard, then one card per AI Governance dashboard with a live count",
     "dataSources": {
         "ds_card_01": {
             "type": "ds.search",
@@ -413,7 +413,7 @@
         "type": "absolute",
         "options": {
             "width": 1440,
-            "height": 1130,
+            "height": 1120,
             "showTitleAndDescription": true,
             "backgroundColor": "#171D21"
         },
@@ -433,7 +433,7 @@
                 "type": "block",
                 "position": {
                     "x": 0,
-                    "y": 110,
+                    "y": 330,
                     "w": 1440,
                     "h": 120
                 }
@@ -443,7 +443,7 @@
                 "type": "block",
                 "position": {
                     "x": 24,
-                    "y": 118,
+                    "y": 338,
                     "w": 1000,
                     "h": 104
                 }
@@ -453,7 +453,7 @@
                 "type": "block",
                 "position": {
                     "x": 1100,
-                    "y": 120,
+                    "y": 340,
                     "w": 320,
                     "h": 100
                 }
@@ -463,7 +463,7 @@
                 "type": "block",
                 "position": {
                     "x": 0,
-                    "y": 240,
+                    "y": 460,
                     "w": 1440,
                     "h": 120
                 }
@@ -473,7 +473,7 @@
                 "type": "block",
                 "position": {
                     "x": 24,
-                    "y": 248,
+                    "y": 468,
                     "w": 1000,
                     "h": 104
                 }
@@ -483,7 +483,7 @@
                 "type": "block",
                 "position": {
                     "x": 1100,
-                    "y": 250,
+                    "y": 470,
                     "w": 320,
                     "h": 100
                 }
@@ -493,7 +493,7 @@
                 "type": "block",
                 "position": {
                     "x": 0,
-                    "y": 370,
+                    "y": 590,
                     "w": 1440,
                     "h": 120
                 }
@@ -503,7 +503,7 @@
                 "type": "block",
                 "position": {
                     "x": 24,
-                    "y": 378,
+                    "y": 598,
                     "w": 1000,
                     "h": 104
                 }
@@ -513,7 +513,7 @@
                 "type": "block",
                 "position": {
                     "x": 1100,
-                    "y": 380,
+                    "y": 600,
                     "w": 320,
                     "h": 100
                 }
@@ -523,7 +523,7 @@
                 "type": "block",
                 "position": {
                     "x": 0,
-                    "y": 500,
+                    "y": 720,
                     "w": 1440,
                     "h": 120
                 }
@@ -533,7 +533,7 @@
                 "type": "block",
                 "position": {
                     "x": 24,
-                    "y": 508,
+                    "y": 728,
                     "w": 1000,
                     "h": 104
                 }
@@ -543,7 +543,7 @@
                 "type": "block",
                 "position": {
                     "x": 1100,
-                    "y": 510,
+                    "y": 730,
                     "w": 320,
                     "h": 100
                 }
@@ -553,7 +553,7 @@
                 "type": "block",
                 "position": {
                     "x": 0,
-                    "y": 630,
+                    "y": 850,
                     "w": 1440,
                     "h": 120
                 }
@@ -563,7 +563,7 @@
                 "type": "block",
                 "position": {
                     "x": 24,
-                    "y": 638,
+                    "y": 858,
                     "w": 1000,
                     "h": 104
                 }
@@ -573,7 +573,7 @@
                 "type": "block",
                 "position": {
                     "x": 1100,
-                    "y": 640,
+                    "y": 860,
                     "w": 320,
                     "h": 100
                 }
@@ -583,7 +583,7 @@
                 "type": "block",
                 "position": {
                     "x": 0,
-                    "y": 760,
+                    "y": 980,
                     "w": 1440,
                     "h": 120
                 }
@@ -593,7 +593,7 @@
                 "type": "block",
                 "position": {
                     "x": 24,
-                    "y": 768,
+                    "y": 988,
                     "w": 1000,
                     "h": 104
                 }
@@ -603,7 +603,7 @@
                 "type": "block",
                 "position": {
                     "x": 1100,
-                    "y": 770,
+                    "y": 990,
                     "w": 320,
                     "h": 100
                 }
@@ -613,7 +613,7 @@
                 "type": "block",
                 "position": {
                     "x": 0,
-                    "y": 900,
+                    "y": 110,
                     "w": 1440,
                     "h": 70
                 }
@@ -623,7 +623,7 @@
                 "type": "block",
                 "position": {
                     "x": 0,
-                    "y": 980,
+                    "y": 190,
                     "w": 280,
                     "h": 130
                 }
@@ -633,7 +633,7 @@
                 "type": "block",
                 "position": {
                     "x": 288,
-                    "y": 980,
+                    "y": 190,
                     "w": 280,
                     "h": 130
                 }
@@ -643,7 +643,7 @@
                 "type": "block",
                 "position": {
                     "x": 576,
-                    "y": 980,
+                    "y": 190,
                     "w": 280,
                     "h": 130
                 }
@@ -653,7 +653,7 @@
                 "type": "block",
                 "position": {
                     "x": 864,
-                    "y": 980,
+                    "y": 190,
                     "w": 280,
                     "h": 130
                 }
@@ -663,7 +663,7 @@
                 "type": "block",
                 "position": {
                     "x": 1152,
-                    "y": 980,
+                    "y": 190,
                     "w": 280,
                     "h": 130
                 }

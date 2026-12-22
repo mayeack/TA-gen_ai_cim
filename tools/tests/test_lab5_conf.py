@@ -6,7 +6,7 @@ identity-gate exclusion (TA-2), the normalization (TA-7), the plan (TA-3),
 the navigation (TA-8) and the gaps the Lab 5 dry run of 2026-11-06 found
 (H1 flat identity fields, H2 version floor, H4 takeover checks, M1 check IDs).
 Also, since 1.9.0, the menu, the home dashboard (one numbered card per
-dashboard, re-flowed for cards 05 and 06) and the Duo Identity Feed view,
+dashboard, below the scoreboard since 1.9.2) and the Duo Identity Feed view,
 including that every macro and rule the view names exists and that the identity
 source it reads is the one default/inputs.conf names in its commented example
 (that source does not ship as a stanza: R-INP-002). The Identity Activity view
@@ -517,8 +517,9 @@ class PlanAndNavTests(unittest.TestCase):
 
 
 class HomeDashboardTests(StudioLayoutMixin, unittest.TestCase):
-    """The home: one numbered card per menu dashboard with one live KPI, then the
-    unchanged five-tile scoreboard, re-flowed for cards 05 and 06 on the same 130 px pitch."""
+    """The home, top to bottom: the intro, the five-tile scoreboard (above the cards
+    since 1.9.2, as on TA-patchbot's home), then one numbered card per menu
+    dashboard with one live KPI, on a 130 px pitch."""
 
     def setUp(self):
         self.root, self.d = studio('TA-gen_ai_cim_home')
@@ -588,7 +589,7 @@ class HomeDashboardTests(StudioLayoutMixin, unittest.TestCase):
         self.assert_draw_order(self.d)
         pos = positions(self.d)
         for i, number in enumerate(self.cards):
-            self.assertEqual(pos['viz_rect_' + number], {'x': 0, 'y': 110 + 130 * i, 'w': 1440, 'h': 120}, number)
+            self.assertEqual(pos['viz_rect_' + number], {'x': 0, 'y': 330 + 130 * i, 'w': 1440, 'h': 120}, number)
             for part in ('viz_md_', 'viz_count_'):
                 self.assertTrue(inside(pos[part + number], pos['viz_rect_' + number]), part + number)
             # The card's text and its KPI sit side by side, never one over the other.
@@ -598,11 +599,13 @@ class HomeDashboardTests(StudioLayoutMixin, unittest.TestCase):
         tiles = sorted(v for v in self.viz if re.match(r'^viz_score_\d$', v))
         top_level = ['viz_header'] + ['viz_rect_' + n for n in self.cards] + ['viz_score_title'] + tiles
         self.assert_no_overlap(self.d, top_level)
-        last_card = pos['viz_rect_' + self.cards[-1]]
-        self.assertGreaterEqual(pos['viz_score_title']['y'], last_card['y'] + last_card['h'])
-        title = pos['viz_score_title']
+        # Intro, scoreboard, cards: each starts below the end of the one before.
+        header, title = pos['viz_header'], pos['viz_score_title']
+        self.assertGreaterEqual(title['y'], header['y'] + header['h'])
         self.assertEqual({pos[t]['y'] for t in tiles}, {title['y'] + 80})
-        bottom = max(pos[t]['y'] + pos[t]['h'] for t in tiles)
+        self.assertGreaterEqual(pos['viz_rect_' + self.cards[0]]['y'], max(pos[t]['y'] + pos[t]['h'] for t in tiles))
+        last_card = pos['viz_rect_' + self.cards[-1]]
+        bottom = last_card['y'] + last_card['h']
         self.assertTrue(0 <= self.d['layout']['options']['height'] - bottom <= 40, bottom)
 
 

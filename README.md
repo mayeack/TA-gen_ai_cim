@@ -4,7 +4,7 @@
 
 **Splunk Technology Add-on for Generative AI Common Information Model**
 
-Version: 1.9.1  
+Version: 1.9.2  
 Author: Splunk AI Governance Team  
 License: Apache 2.0
 
@@ -229,7 +229,7 @@ $SPLUNK_HOME/bin/splunk display app TA-gen_ai_cim
 Expected output:
 ```
 TA-gen_ai_cim
-  Version: 1.9.0
+  Version: 1.9.2
   Status: enabled
 ```
 
@@ -2014,6 +2014,31 @@ range.
 ---
 
 ## Version History
+
+### v1.9.2 (2026-12-21)
+
+**Prompt injection panels that run, and the home scoreboard on top**
+
+- FIXED: the eight prompt injection panels on the *TF-IDF Anomaly Detection*
+  tab of the governance overview (`genai_governance_overview_studio`, and its
+  `.json.template` source) all failed with "Error in 'where' command: Regex:
+  quantifier does not follow a repeatable item": the App Name and Model ID
+  dropdowns were compared through `replace("$model_filter$", "*", "%")`, whose
+  second argument is a regular expression. The dropdowns now filter in the
+  base search (`gen_ai.app.name="$service_filter$"
+  gen_ai.request.model="$model_filter$"`), as *Prompt Injection Detection* and
+  the other panels of the view do.
+- FIXED: the same eight searches also read `exclude_scoring_sourcetypes`, which
+  drops the `ai_cim:prompt_injection:ml_scoring` events they count, so with the
+  regex alone repaired every tile would have read a false 0. The macro is gone
+  from these eight, as in the `.json.template` source.
+- CHANGED: the home (`TA-gen_ai_cim_home`) shows the scoreboard right below the
+  intro and the six numbered cards under it. No search changed.
+- ADDED (dev tooling): `tools/tests/test_view_spl.py` fails on any view, Studio
+  JSON sources included, that passes a bare `*` (or any quantifier with nothing
+  to repeat) as the regular expression of `replace()`, `match()` or `mvfind()`.
+  The README version check reads `default/app.conf` instead of a fixed number;
+  this README's `splunk display app` sample still said 1.9.0.
 
 ### v1.9.1 (2026-11-20)
 
